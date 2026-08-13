@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azalea | Agence de voyage sur mesure</title>
+<meta name="description" content="Azalea conçoit des voyages sur mesure, loin des foules, guidés par ceux qui vivent les lieux.">
+<link rel="preload" href="assets/fonts/eb-garamond-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --bg:#0a0f0d;
+  --bg-2:#101712;
+  --glass:rgba(240,236,225,.06);
+  --glass-2:rgba(240,236,225,.03);
+  --line:rgba(240,236,225,.14);
+  --bone:#f0eadb;
+  --muted:#a3ad9f;
+  --amber:#e0b04f;
+  --amber-soft:#eec36f;
+  --teal:#3f8a72;
+  --ink:#171206;
+  --serif:'EB Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --radius:22px;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+  --ease-out-quart:cubic-bezier(.165,.84,.44,1);
+  --ease-in-out-quart:cubic-bezier(.77,0,.175,1);
+  --glass-bg:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+  --shadow:0 24px 70px rgba(0,0,0,.45);
+}
+@property --angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--bone);
+  font-family:var(--sans);
+  font-weight:400;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+ul{list-style:none}
+
+.skip-link{
+  position:fixed;top:12px;left:12px;z-index:1200;
+  background:var(--amber);color:var(--ink);
+  padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;
+  transform:translateY(-200%);transition:transform .3s var(--ease);
+}
+.skip-link:focus{transform:translateY(0)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+::selection{background:var(--amber);color:var(--ink)}
+.sr-only{
+  position:absolute;width:1px;height:1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;
+}
+.container{width:min(1220px,calc(100% - 48px));margin-inline:auto}
+
+/* ---------- liquid blobs ---------- */
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blob{position:absolute;filter:blur(80px);opacity:.55;will-change:transform,border-radius}
+.b1{
+  width:520px;height:520px;left:-140px;top:-160px;
+  background:radial-gradient(circle at 30% 30%,rgba(224,176,79,.55),transparent 65%);
+  border-radius:42% 58% 62% 38%/48% 52% 38% 62%;
+  animation:morph 16s ease-in-out infinite alternate,drift1 26s ease-in-out infinite alternate;
+}
+.b2{
+  width:620px;height:620px;right:-200px;top:10%;
+  background:radial-gradient(circle at 60% 40%,rgba(63,138,114,.5),transparent 65%);
+  border-radius:58% 42% 38% 62%/52% 48% 62% 38%;
+  animation:morph 19s ease-in-out infinite alternate-reverse,drift2 30s ease-in-out infinite alternate;
+}
+.b3{
+  width:460px;height:460px;left:30%;bottom:-220px;
+  background:radial-gradient(circle at 50% 50%,rgba(224,176,79,.32),transparent 65%);
+  border-radius:46% 54% 52% 48%/58% 42% 56% 44%;
+  animation:morph 22s ease-in-out infinite alternate,drift3 34s ease-in-out infinite alternate;
+}
+@keyframes morph{
+  0%{border-radius:42% 58% 62% 38%/48% 52% 38% 62%}
+  33%{border-radius:58% 42% 38% 62%/62% 38% 48% 52%}
+  66%{border-radius:38% 62% 46% 54%/54% 46% 62% 38%}
+  100%{border-radius:52% 48% 58% 42%/38% 62% 44% 56%}
+}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(120px,90px) scale(1.15)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1)}to{transform:translate(-140px,120px) scale(1.2)}}
+@keyframes drift3{from{transform:translate(0,0) scale(1)}to{transform:translate(160px,-140px) scale(1.1)}}
+
+/* ---------- grain ---------- */
+body::after{
+  content:"";position:fixed;inset:0;z-index:400;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- glass utilities ---------- */
+.glass{
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.liquid{position:relative;isolation:isolate}
+.liquid::before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  padding:1.5px;
+  background:conic-gradient(from var(--angle),transparent 0 38%,rgba(238,195,111,.95) 50%,transparent 62% 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  animation:spin 6s linear infinite;
+  pointer-events:none;
+}
+@keyframes spin{to{--angle:360deg}}
+
+/* ---------- preloader ---------- */
+.preloader{
+  position:fixed;inset:0;z-index:1000;
+  background:var(--bg);
+  display:grid;place-items:center;
+  overflow:hidden;
+  transition:transform 1s cubic-bezier(.77,0,.18,1) .15s,border-radius 1s cubic-bezier(.77,0,.18,1) .15s;
+}
+.preloader-blob{
+  position:absolute;width:420px;height:420px;
+  background:radial-gradient(circle at 40% 40%,rgba(224,176,79,.5),rgba(63,138,114,.35) 55%,transparent 70%);
+  filter:blur(70px);
+  border-radius:40% 60% 55% 45%/55% 45% 60% 40%;
+  animation:morph 6s ease-in-out infinite alternate;
+}
+.preloader-word{
+  position:relative;display:flex;gap:2px;
+  font-family:var(--serif);font-size:clamp(2.6rem,7vw,4.2rem);font-weight:500;
+}
+.preloader-word span{
+  display:inline-block;opacity:0;transform:translateY(60%) scale(.8);filter:blur(8px);
+  animation:preLetter .7s var(--ease) forwards;
+}
+.preloader-word span:nth-child(1){animation-delay:.05s}
+.preloader-word span:nth-child(2){animation-delay:.13s}
+.preloader-word span:nth-child(3){animation-delay:.21s}
+.preloader-word span:nth-child(4){animation-delay:.29s}
+.preloader-word span:nth-child(5){animation-delay:.37s}
+.preloader-word span:nth-child(6){animation-delay:.45s}
+.preloader-word em{font-style:italic}
+@keyframes preLetter{to{opacity:1;transform:none;filter:blur(0)}}
+.preloader-count{
+  position:absolute;bottom:14vh;left:50%;transform:translateX(-50%);
+  font-size:.85rem;letter-spacing:.25em;color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  display:flex;align-items:baseline;gap:2px;
+}
+.preloader-count em{font-style:normal;color:var(--amber)}
+.preloader-bar{
+  position:absolute;bottom:12vh;left:50%;transform:translateX(-50%);
+  width:min(220px,60vw);height:1px;background:rgba(240,236,225,.15);
+  overflow:hidden;
+}
+.preloader-bar span{display:block;height:100%;width:0;background:var(--amber);transition:width .2s linear}
+body.is-loaded .preloader{transform:translateY(-101%);border-radius:0 0 50% 50%/0 0 14% 14%}
+body.is-loaded .preloader-word span,body.is-loaded .preloader-blob{animation:none}
+
+/* ---------- header ---------- */
+.site-header{
+  position:fixed;inset:0 0 auto 0;z-index:800;
+  padding:18px 24px 0;
+  pointer-events:none;
+}
+.nav{
+  pointer-events:auto;
+  display:flex;align-items:center;justify-content:space-between;gap:28px;
+  height:74px;
+  padding:0 10px 0 26px;border-radius:999px;
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:blur(24px) saturate(170%);
+  backdrop-filter:blur(24px) saturate(170%);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.14);
+  transition:background .5s var(--ease),box-shadow .5s var(--ease),transform .5s var(--ease);
+}
+.site-header.is-solid .nav{
+  background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.05));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.logo{font-family:var(--serif);font-size:1.65rem;font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.logo i{color:var(--amber);font-size:1.1rem}
+.logo em{font-style:italic}
+.nav-links{display:flex;align-items:center;gap:34px;margin:0;padding:0}
+.nav-links a{font-size:.95rem;color:var(--muted);position:relative;transition:color .25s var(--ease);padding:6px 2px}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--amber);transition:width .3s var(--ease)}
+.nav-links a:hover{color:var(--bone)}
+.nav-links a:hover::after{width:100%}
+.btn{
+  position:relative;display:inline-flex;align-items:center;gap:10px;overflow:hidden;
+  background:var(--amber);color:var(--ink);
+  font-weight:600;font-size:.95rem;line-height:1;
+  padding:16px 30px;border-radius:999px;
+  transition:background .2s var(--ease),transform .15s var(--ease-out-quart),box-shadow .2s var(--ease);
+}
+.btn:active{transform:scale(.96)}
+.btn::after{
+  content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:skewX(-20deg);
+  transition:left .6s var(--ease);
+}
+.btn:hover::after{left:130%}
+.btn:hover{background:var(--amber-soft);transform:translateY(-3px);box-shadow:0 18px 40px rgba(224,176,79,.3)}
+.btn-glass{
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  color:var(--bone);
+  border:1px solid rgba(255,255,255,.18);
+}
+.btn-glass:hover{background:rgba(240,236,225,.12);box-shadow:0 18px 40px rgba(0,0,0,.35);border-color:rgba(255,255,255,.3)}
+.btn .ph-airplane-tilt,.btn .ph-paper-plane-tilt{transition:transform .3s var(--ease-in-out-quart)}
+.btn:hover .ph-airplane-tilt,.btn:hover .ph-paper-plane-tilt{transform:translateY(-2px) rotate(-8deg)}
+.nav-cta{padding:12px 24px}
+.nav-toggle{display:none;font-size:1.6rem;line-height:1;color:var(--bone)}
+@media (max-width:900px){
+  .nav-toggle{display:block}
+  .nav-links{
+    position:fixed;inset:112px 16px auto 16px;z-index:799;
+    flex-direction:column;gap:6px;align-items:stretch;
+    border-radius:22px;padding:18px 24px 24px;
+    background:var(--glass-bg);
+    -webkit-backdrop-filter:blur(24px) saturate(170%);
+    backdrop-filter:blur(24px) saturate(170%);
+    border:1px solid rgba(255,255,255,.14);
+    transform:translateY(-140%);opacity:0;
+    transition:transform .45s var(--ease-out-quart),opacity .3s var(--ease);
+  }
+  .nav.is-open .nav-links{transform:translateY(0);opacity:1}
+  .nav-links a{padding:14px 4px;font-size:1.1rem}
+  .nav-cta{display:none}
+  .nav.is-open .nav-toggle{position:relative;z-index:801}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:150px 0 40px}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:112%;object-fit:cover;will-change:transform}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(100deg,rgba(10,15,13,.94) 0%,rgba(10,15,13,.72) 42%,rgba(10,15,13,.35) 100%),
+    linear-gradient(0deg,rgba(10,15,13,.9) 0%,transparent 40%,rgba(10,15,13,.35) 100%);
+}
+@supports (animation-timeline: scroll()) {
+  .hero-bg img{animation:heroParallax linear both;animation-timeline:scroll(root);animation-duration:1ms}
+  @keyframes heroParallax{from{transform:translateY(4%)}to{transform:translateY(-5%)}}
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(36px,5vw,80px);align-items:center;width:min(1220px,calc(100% - 48px));margin-inline:auto}
+.hero-copy{max-width:600px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:.78rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--amber);
+  margin-bottom:26px;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--amber),transparent)}
+.hero h1{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(2.9rem,6.4vw,5.2rem);
+  line-height:1.02;letter-spacing:-.01em;
+}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top}
+.hero h1 .wi{display:inline-block;transform:translateY(115%);transition:transform 1.1s var(--ease-out-quart);transition-delay:calc(var(--i)*.09s + .35s)}
+.hero h1 em{font-style:italic;font-weight:500}
+body.is-loaded .hero h1 .wi{transform:none}
+.hero-sub{
+  margin:28px 0 42px;font-size:1.14rem;color:var(--muted);max-width:46ch;
+  opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease-out-quart) .9s,transform .9s var(--ease-out-quart) .9s;
+}
+body.is-loaded .hero-sub{opacity:1;transform:none}
+.hero-actions{
+  display:flex;flex-wrap:wrap;gap:16px;align-items:center;
+  opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease-out-quart) 1.05s,transform .9s var(--ease-out-quart) 1.05s;
+}
+body.is-loaded .hero-actions{opacity:1;transform:none}
+.hero-eyebrow{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease-out-quart) .25s,transform .8s var(--ease-out-quart) .25s}
+body.is-loaded .hero-eyebrow{opacity:1;transform:none}
+
+.hero-visual{position:relative;opacity:0;transform:translateY(30px) scale(.97);transition:opacity 1.2s var(--ease-out-quart) .6s,transform 1.2s var(--ease-out-quart) .6s}
+body.is-loaded .hero-visual{opacity:1;transform:none}
+.hero-frame{
+  position:relative;aspect-ratio:4/5;
+  border-radius:50% 50% var(--radius) var(--radius)/38% 38% var(--radius) var(--radius);
+  overflow:hidden;
+}
+.hero-frame img{width:100%;height:112%;object-fit:cover}
+.hero-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,13,0) 55%,rgba(10,15,13,.55));pointer-events:none}
+.float-card{
+  position:absolute;display:flex;align-items:center;gap:12px;
+  padding:14px 20px;border-radius:18px;
+  animation:bob 6s ease-in-out infinite;
+}
+.float-card i{font-size:1.4rem;color:var(--amber)}
+.float-card strong{display:block;font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1}
+.float-card span{font-size:.78rem;color:var(--muted);letter-spacing:.05em}
+.fc-1{left:-34px;top:18%;animation-delay:.4s}
+.fc-2{right:-26px;bottom:20%;animation-delay:1.1s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+.hero-foot{
+  margin-top:56px;width:min(1220px,calc(100% - 48px));margin-inline:auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  padding:22px 34px;border-radius:var(--radius);
+  opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease) 1.25s,transform 1s var(--ease) 1.25s;
+}
+body.is-loaded .hero-foot{opacity:1;transform:none}
+.hero-stat{display:flex;align-items:center;gap:16px}
+.hero-stat i{font-size:1.7rem;color:var(--amber)}
+.hero-stat strong{font-family:var(--serif);font-weight:500;font-size:1.9rem;line-height:1;font-variant-numeric:tabular-nums}
+.hero-stat span{display:block;font-size:.8rem;color:var(--muted);margin-top:5px;letter-spacing:.05em}
+.hero-stat + .hero-stat{border-left:1px solid rgba(255,255,255,.1);padding-left:24px}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-visual{max-width:420px}
+  .fc-1{left:-6px}
+  .fc-2{right:-6px}
+  .hero-foot{grid-template-columns:1fr;gap:14px;margin-top:48px}
+  .hero-stat + .hero-stat{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
+}
+
+/* ---------- marquee ---------- */
+.marquee{position:relative;z-index:2;overflow:hidden;padding:30px 0;border-block:1px solid rgba(255,255,255,.08)}
+.marquee-track{display:flex;gap:64px;width:max-content;animation:marquee 34s linear infinite}
+.marquee span{
+  font-family:var(--serif);font-style:italic;font-weight:500;
+  font-size:clamp(1.5rem,2.8vw,2.1rem);color:var(--bone);white-space:nowrap;
+  display:inline-flex;align-items:center;gap:64px;
+}
+.marquee span i{font-style:normal;color:var(--amber);font-family:var(--sans);font-size:1rem}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+.section{padding:clamp(90px,11vw,150px) 0;position:relative}
+.section-head{max-width:660px;margin-bottom:clamp(44px,6vw,68px)}
+.section-head h2,.section-head-row h2{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1.08;letter-spacing:-.01em;
+}
+.section-head h2 em,.section-head-row h2 em{font-style:italic;color:var(--amber)}
+.section-head p{margin-top:18px;color:var(--muted);font-size:1.06rem;max-width:52ch}
+.section-head-row{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:clamp(44px,6vw,68px)}
+.link-arrow{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--amber);font-weight:600;font-size:.95rem;white-space:nowrap;padding-bottom:4px;
+  border-bottom:1px solid rgba(224,176,79,.4);transition:border-color .25s var(--ease),gap .25s var(--ease);
+}
+.link-arrow:hover{border-color:var(--amber);gap:16px}
+
+/* ---------- destinations ---------- */
+.mosaic{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(2,1fr);gap:20px;aspect-ratio:16/8}
+.dest-card{
+  position:relative;border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;
+  background:var(--glass-2);
+}
+.dest-card .img-wrap{flex:1;min-height:0;overflow:hidden;position:relative}
+.dest-card .img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .6s var(--ease)}
+.dest-card:hover .img-wrap img{transform:scale(1.08)}
+.dest-card figcaption{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 20px;
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(255,255,255,.1);
+}
+.dest-card .dest-name{font-family:var(--serif);font-style:italic;font-size:1.3rem;font-weight:500;flex:1}
+.dest-card .dest-meta{font-size:.78rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.dest-card .card-arrow{
+  width:36px;height:36px;border-radius:999px;display:grid;place-items:center;
+  color:var(--ink);background:var(--amber);font-size:1.1rem;border:0;cursor:pointer;
+  opacity:0;transform:translateX(-8px);
+  transition:opacity .35s var(--ease),transform .35s var(--ease),background .2s var(--ease),box-shadow .2s var(--ease);
+}
+.dest-card:hover .card-arrow{opacity:1;transform:translateX(0)}
+.dest-card .card-arrow:hover{background:var(--amber-soft);box-shadow:0 8px 24px rgba(224,176,79,.4)}
+.dest-card .card-arrow i{transition:transform .3s var(--ease-in-out-quart)}
+.dest-card .card-arrow:hover i{transform:translateY(-2px) rotate(-10deg)}
+.dest-1{grid-column:1/6;grid-row:1/3}
+.dest-2{grid-column:6/10;grid-row:1/2}
+.dest-3{grid-column:10/13;grid-row:1/2}
+.dest-4{grid-column:6/9;grid-row:2/3}
+.dest-5{grid-column:9/13;grid-row:2/3}
+@media (max-width:900px){
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto;aspect-ratio:auto}
+  .dest-card{aspect-ratio:4/3}
+  .dest-1{grid-column:1/3;aspect-ratio:16/9}
+  .dest-2,.dest-3,.dest-4,.dest-5{grid-column:auto}
+}
+@media (max-width:560px){.mosaic{grid-template-columns:1fr}.dest-card,.dest-1{aspect-ratio:4/3}.dest-1{grid-column:auto}}
+
+/* ---------- story ---------- */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(44px,7vw,110px);align-items:start}
+.story-copy p{color:var(--muted);font-size:1.07rem;margin-bottom:22px}
+.story-copy p:first-of-type{font-family:var(--serif);font-size:clamp(1.4rem,2.4vw,1.85rem);line-height:1.4;color:var(--bone)}
+.counters{display:grid;grid-template-columns:1fr;gap:18px}
+.counter{
+  display:flex;align-items:center;gap:26px;
+  padding:28px 30px;border-radius:var(--radius);
+}
+.counter i{
+  width:54px;height:54px;flex:none;border-radius:16px;
+  display:grid;place-items:center;font-size:1.5rem;color:var(--amber);
+  background:var(--glass-bg);border:1px solid rgba(255,255,255,.12);
+}
+.counter strong{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(2rem,3.4vw,2.7rem);line-height:1;color:var(--bone);font-variant-numeric:tabular-nums}
+.counter span{display:block;margin-top:6px;font-size:.85rem;color:var(--muted);letter-spacing:.05em}
+@media (max-width:900px){.story-grid{grid-template-columns:1fr}}
+
+/* ---------- forfaits ---------- */
+.trips-wrap{position:relative}
+.trips{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 8px 34px;scrollbar-width:none}
+.trips::-webkit-scrollbar{display:none}
+.trip{
+  flex:0 0 min(350px,84vw);scroll-snap-align:start;
+  border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:transform .45s var(--ease-out-quart),box-shadow .45s var(--ease);
+}
+.trip-img{aspect-ratio:16/10;overflow:hidden;position:relative}
+.trip-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,15,13,.5))}
+.trip-img img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease-in-out-quart)}
+.trip:hover .trip-img img{transform:scale(1.08)}
+.trip-shine{
+  position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;
+}
+.trip-shine::before{
+  content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.25),transparent);
+  transform:skewX(-20deg);
+  transition:left .8s var(--ease-out-quart);
+}
+.trip:hover .trip-shine::before{left:140%}
+.trip-days{
+  position:absolute;left:16px;top:16px;z-index:3;
+  font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink);background:var(--amber);
+  padding:7px 14px;border-radius:999px;
+}
+.trip-body{padding:26px;display:flex;flex-direction:column;flex:1}
+.trip-meta{display:flex;gap:16px;font-size:.8rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.trip-meta span{display:inline-flex;align-items:center;gap:6px}
+.trip-body h3{font-family:var(--serif);font-weight:500;font-size:1.55rem;margin:14px 0 10px;line-height:1.2}
+.trip-body p{color:var(--muted);font-size:.95rem;flex:1}
+.trip-foot{display:flex;align-items:center;justify-content:space-between;margin-top:24px;gap:14px}
+.trip-price{font-size:1.08rem;font-weight:600;color:var(--bone)}
+.trip-price small{color:var(--muted);font-weight:400;font-size:.8rem;display:block}
+.trip-link{
+  color:var(--amber);font-weight:600;font-size:.9rem;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 18px;border-radius:999px;border:1px solid rgba(224,176,79,.4);
+  transition:gap .25s var(--ease),background .2s var(--ease),color .2s var(--ease),transform .15s var(--ease-out-quart);
+}
+.trip-link:hover{gap:12px;background:var(--amber);color:var(--ink)}
+.trip-link:active{transform:scale(.96)}
+.trip-link i{transition:transform .3s var(--ease-in-out-quart)}
+.trip-link:hover i{transform:translateY(-2px) rotate(-10deg)}
+.trip-arrows{display:flex;justify-content:flex-end;gap:12px;margin-bottom:28px}
+.trip-arrow{
+  width:56px;height:56px;border-radius:999px;display:grid;place-items:center;font-size:1.25rem;
+  background:var(--glass-bg);border:1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease);
+}
+.trip-arrow:hover{background:var(--amber);color:var(--ink);transform:translateY(-3px)}
+
+/* ---------- experiences bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:20px}
+.bento-cell{
+  border-radius:var(--radius);overflow:hidden;min-height:300px;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:28px;position:relative;
+}
+.bento-cell h3{font-family:var(--serif);font-weight:500;font-size:1.7rem;line-height:1.12}
+.bento-cell p{margin-top:9px;color:var(--muted);font-size:.95rem;max-width:38ch}
+.bento-img{padding:0}
+.bento-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bento-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,13,0) 40%,rgba(10,15,13,.78));transition:opacity .5s var(--ease)}
+.bento-img .bento-content{position:relative;z-index:1;padding:28px;color:var(--bone)}
+.bento-amber{background:linear-gradient(135deg,#eec36f,#d8a84e);color:var(--ink)}
+.bento-amber p{color:rgba(23,18,6,.75)}
+.bento-cell > i{
+  width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;
+  font-size:1.35rem;font-style:normal;color:var(--amber);
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  margin-bottom:18px;
+}
+.bento-amber > i{color:var(--ink);background:rgba(23,18,6,.14);border-color:rgba(23,18,6,.12)}
+@media (max-width:900px){.bento{grid-template-columns:1fr 1fr;grid-template-rows:auto}}
+@media (max-width:560px){.bento{grid-template-columns:1fr}}
+
+/* ---------- testimonials ---------- */
+.testi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.testi{border-radius:var(--radius);padding:36px 34px;display:flex;flex-direction:column}
+.testi blockquote{font-family:var(--serif);font-size:1.35rem;line-height:1.45;font-weight:500}
+.testi footer{margin-top:auto;padding-top:26px;display:flex;align-items:center;gap:14px}
+.testi .avatar{
+  width:48px;height:48px;flex:none;border-radius:999px;display:grid;place-items:center;
+  font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--amber);
+  background:var(--glass-bg);border:1px solid rgba(255,255,255,.14);
+}
+.testi .who{font-weight:600;font-size:.95rem}
+.testi .trip{display:block;font-size:.8rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+@media (max-width:700px){.testi-grid{grid-template-columns:1fr}}
+
+/* ---------- CTA / booking form ---------- */
+.cta-section{overflow:hidden}
+.cta{text-align:left;max-width:860px;margin-inline:auto;padding:clamp(40px,6vw,72px);border-radius:30px}
+.cta h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.08;text-align:center}
+.cta h2 em{font-style:italic;color:var(--amber)}
+.cta > p{margin:20px auto 40px;color:var(--muted);font-size:1.06rem;max-width:52ch;text-align:center}
+.cta-form{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+  padding:26px;border-radius:24px;max-width:640px;margin-inline:auto;
+  background:rgba(10,15,13,.35);
+}
+.cta-form .field{display:flex;flex-direction:column;gap:8px}
+.cta-form .field-full{grid-column:1/-1}
+.cta-form label{
+  font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+}
+.cta-form input,.cta-form select,.cta-form textarea{
+  width:100%;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14);outline:0;
+  color:var(--bone);font:inherit;font-size:.98rem;
+  padding:14px 16px;border-radius:14px;
+  transition:border-color .2s var(--ease),background .2s var(--ease),transform .15s var(--ease-out-quart);
+}
+.cta-form input:focus,.cta-form select:focus,.cta-form textarea:focus{
+  border-color:rgba(224,176,79,.65);background:rgba(255,255,255,.09);
+}
+.cta-form input:active,.cta-form select:active,.cta-form textarea:active{transform:scale(.99)}
+.cta-form select{
+  appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--amber) 50%),linear-gradient(135deg,var(--amber) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;
+  background-size:6px 6px;background-repeat:no-repeat;
+  cursor:pointer;
+}
+.cta-form select option{background:var(--bg-2);color:var(--bone)}
+.cta-form input::placeholder,.cta-form textarea::placeholder{color:var(--muted)}
+.cta-form textarea{resize:vertical;min-height:96px}
+.cta-form .field.is-highlight input,.cta-form .field.is-highlight select{border-color:var(--amber);box-shadow:0 0 0 3px rgba(224,176,79,.2);animation:fieldPulse .8s var(--ease-out-quart)}
+@keyframes fieldPulse{0%{transform:scale(1)}35%{transform:scale(1.02)}100%{transform:scale(1)}}
+.form-actions{
+  grid-column:1/-1;
+  display:flex;gap:12px;flex-wrap:wrap;justify-content:center;
+  margin-top:8px;
+}
+.form-actions .btn{flex:1 1 230px;justify-content:center;padding:16px 22px}
+.btn-wa{background:#25d366;color:#062b16}
+.btn-wa:hover{background:#3ee07f;box-shadow:0 18px 40px rgba(37,211,102,.3)}
+.btn-wa i{font-size:1.15rem}
+.cta-note{margin-top:18px;font-size:.82rem;color:var(--muted);text-align:center}
+@media (max-width:560px){
+  .cta-form{grid-template-columns:1fr;padding:18px;border-radius:var(--radius)}
+  .form-actions .btn{flex-basis:100%}
+}
+
+/* ---------- footer ---------- */
+.site-footer{border-top:1px solid rgba(255,255,255,.08);padding:80px 0 40px;margin-top:clamp(60px,8vw,110px)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;margin-bottom:56px}
+.footer-brand p{margin-top:18px;color:var(--muted);font-size:.95rem;max-width:34ch}
+.footer-col h3{font-size:.8rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.footer-col ul{display:flex;flex-direction:column;gap:13px}
+.footer-col a{color:var(--bone);font-size:.95rem;transition:color .2s}
+.footer-col a:hover{color:var(--amber)}
+.socials{display:flex;gap:12px}
+.socials a{
+  width:46px;height:46px;border-radius:999px;display:grid;place-items:center;font-size:1.2rem;
+  background:var(--glass-bg);border:1px solid rgba(255,255,255,.14);
+  transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease);
+}
+.socials a:hover{background:var(--amber);color:var(--ink);transform:translateY(-3px)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+@media (max-width:700px){.footer-grid{grid-template-columns:1fr}}
+
+/* ---------- back to top ---------- */
+.to-top{
+  position:fixed;right:24px;bottom:24px;z-index:700;
+  width:56px;height:56px;border-radius:999px;display:grid;place-items:center;font-size:1.3rem;
+  background:var(--glass-bg);border:1px solid rgba(255,255,255,.18);color:var(--bone);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  opacity:0;pointer-events:none;transform:translateY(16px);
+  transition:opacity .35s var(--ease),transform .35s var(--ease),background .3s var(--ease);
+}
+.to-top.is-visible{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:var(--amber);color:var(--ink)}
+
+/* ---------- reveals (entrance + exit) ---------- */
+.js [data-reveal]{
+  opacity:0;transform:translateY(44px);
+  transition:opacity .8s var(--ease-out-quart),transform .8s var(--ease-out-quart);
+  transition-delay:var(--d,0s);
+  will-change:transform,opacity;
+}
+.js [data-reveal="down"]{transform:translateY(-44px)}
+.js [data-reveal="left"]{transform:translateX(-48px)}
+.js [data-reveal="right"]{transform:translateX(48px)}
+.js [data-reveal="scale"]{transform:scale(.93)}
+.js [data-reveal].is-visible{opacity:1;transform:none}
+.js [data-reveal].is-exiting{
+  opacity:0;transform:translateY(-52px);
+  transition:opacity .5s var(--ease-in-out-quart),transform .5s var(--ease-in-out-quart);
+  transition-delay:0s;
+}
+.js [data-reveal="down"].is-exiting{transform:translateY(52px)}
+.js [data-reveal="left"].is-exiting{transform:translateX(52px)}
+.js [data-reveal="right"].is-exiting{transform:translateX(-52px)}
+.js [data-reveal="scale"].is-exiting{transform:scale(1.06)}
+
+/* ---------- title text animation ---------- */
+.title-anim{overflow:hidden;display:block}
+.title-anim .line{
+  display:block;transform:translateY(110%);
+  transition:transform .9s var(--ease-out-quart);
+  transition-delay:calc(var(--i,0)*.12s + .1s);
+}
+.js .title-anim .line{transform:translateY(110%)}
+.js .is-visible .title-anim .line,body.is-loaded .title-anim .line{transform:none}
+
+/* ---------- card hover ---------- */
+.dest-card,.trip,.testi,.counter{transition:transform .35s var(--ease-out-quart),box-shadow .35s var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .dest-card:hover,.trip:hover,.testi:hover{transform:translateY(-8px)}
+  .dest-card:hover{box-shadow:0 34px 70px rgba(0,0,0,.5)}
+  .trip:hover{box-shadow:0 34px 70px rgba(0,0,0,.5)}
+  .testi:hover{box-shadow:0 34px 70px rgba(0,0,0,.5)}
+  .counter:hover{transform:translateY(-4px)}
+}
+.glow-card{position:relative;overflow:hidden}
+.glow-card::before{
+  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(224,176,79,.16),transparent 45%);
+  opacity:0;transition:opacity .4s var(--ease);
+}
+@media (hover:hover) and (pointer:fine){
+  .glow-card:hover::before{opacity:1}
+}
+
+/* ---------- flying plane ---------- */
+.fly-plane{
+  position:fixed;z-index:1500;width:46px;height:46px;border-radius:999px;
+  background:var(--amber);color:var(--ink);
+  display:grid;place-items:center;font-size:1.35rem;
+  box-shadow:0 16px 44px rgba(224,176,79,.55);
+  pointer-events:none;
+  opacity:0;transform:scale(.4);
+  transition:transform 1s var(--ease-in-out-quart),opacity 1s var(--ease-in-out-quart);
+  will-change:transform;
+}
+.fly-plane.is-flying{opacity:1;transform:scale(1)}
+.fly-plane i{animation:planeTilt .6s var(--ease-in-out-quart) infinite alternate}
+@keyframes planeTilt{from{transform:translateY(-1px) rotate(-6deg)}to{transform:translateY(1px) rotate(6deg)}}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js [data-reveal],.js [data-reveal].is-exiting,.hero-sub,.hero-actions,.hero-eyebrow,.hero-visual,.hero-foot,.hero h1 .wi,.preloader-word span,.title-anim .line{opacity:1!important;transform:none!important;filter:none!important}
+  body.is-loaded .preloader{transform:translateY(-101%)}
+}
+</style>
+</head>
+<body>
+
+<!-- preloader -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-blob"></div>
+  <div class="preloader-word">
+    <span>A</span><span>z</span><span>a</span><span>l</span><span>e</span><span>a</span>
+  </div>
+  <div class="preloader-count"><span id="preCount">0</span><em>%</em></div>
+  <div class="preloader-bar"><span id="preBar"></span></div>
+</div>
+<noscript><style>.preloader{display:none}</style></noscript>
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="aurora" aria-hidden="true">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+
+<header class="site-header" id="header">
+  <nav class="nav container liquid" id="nav" aria-label="Navigation principale">
+    <a class="logo" href="#top"><i class="ph ph-compass" aria-hidden="true"></i><em>Azalea</em></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#forfaits">Forfaits</a></li>
+      <li><a href="#experiences">Expériences</a></li>
+      <li><a href="#histoire">Notre histoire</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn nav-cta js-reserve" href="#contact">Réserver <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
+        <i class="ph ph-list"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="contenu">
+
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1800&q=80" alt="" width="1800" height="2016" fetchpriority="high">
+    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow hero-eyebrow">Agence de voyage depuis 2012</span>
+        <h1>
+          <span class="w"><span class="wi" style="--i:0">Le</span></span>
+          <span class="w"><span class="wi" style="--i:1">monde</span></span>
+          <span class="w"><span class="wi" style="--i:2">est</span></span>
+          <span class="w"><span class="wi" style="--i:3">fait</span></span>
+          <span class="w"><span class="wi" style="--i:4">pour</span></span>
+          <span class="w"><span class="wi" style="--i:5">être</span></span>
+          <span class="w"><span class="wi" style="--i:6"><em>traversé</em></span></span>
+          <span class="w"><span class="wi" style="--i:7">.</span></span>
+        </h1>
+        <p class="hero-sub">Nous concevons des voyages sur mesure, loin des foules, guidés par ceux qui vivent les lieux et leurs secrets.</p>
+        <div class="hero-actions">
+          <a class="btn js-reserve" href="#contact">Planifier un voyage <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></a>
+          <a class="btn btn-glass" href="#histoire">Notre histoire</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <figure class="hero-frame liquid glass">
+          <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=80" alt="Canoë glissant sur un lac entouré de forêt au petit matin" width="1000" height="1250" loading="eager">
+        </figure>
+        <div class="float-card glass fc-1">
+          <i class="ph ph-globe" aria-hidden="true"></i>
+          <div>
+            <strong>120</strong>
+            <span>itinéraires uniques</span>
+          </div>
+        </div>
+        <div class="float-card glass fc-2">
+          <i class="ph ph-users-three" aria-hidden="true"></i>
+          <div>
+            <strong>15 000</strong>
+            <span>voyageurs emmenés</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-foot glass">
+      <div class="hero-stat">
+        <i class="ph ph-airplane-tilt" aria-hidden="true"></i>
+        <div>
+          <strong data-count="48">0</strong>
+          <span>destinations secrètes</span>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <i class="ph ph-map-trifold" aria-hidden="true"></i>
+        <div>
+          <strong data-count="120">0</strong>
+          <span>itinéraires sur mesure</span>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <i class="ph ph-heart" aria-hidden="true"></i>
+        <div>
+          <strong>98<span style="font-size:.6em">%</span></strong>
+          <span>de voyageurs conquis</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Bali <i class="ph ph-plus"></i></span>
+      <span>Patagonie <i class="ph ph-plus"></i></span>
+      <span>Kyoto <i class="ph ph-plus"></i></span>
+      <span>Sahara <i class="ph ph-plus"></i></span>
+      <span>Santorini <i class="ph ph-plus"></i></span>
+      <span>Alpes <i class="ph ph-plus"></i></span>
+      <span>Bali <i class="ph ph-plus"></i></span>
+      <span>Patagonie <i class="ph ph-plus"></i></span>
+      <span>Kyoto <i class="ph ph-plus"></i></span>
+      <span>Sahara <i class="ph ph-plus"></i></span>
+      <span>Santorini <i class="ph ph-plus"></i></span>
+      <span>Alpes <i class="ph ph-plus"></i></span>
+    </div>
+  </div>
+
+  <section class="section container" id="destinations">
+    <div class="section-head-row" data-reveal="down">
+      <h2>Là où nous vous <em>emmenons</em></h2>
+      <a class="link-arrow" href="#forfaits">Toutes les destinations <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="mosaic">
+      <figure class="dest-card dest-1 glass" data-reveal>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80" alt="Rizières en terrasses de Bali sous une lumière dorée" width="900" height="1100" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="dest-name">Bali</span>
+          <span class="dest-meta">Indonésie</span>
+          <button class="card-arrow js-reserve" data-dest="Bali" aria-label="Réserver Bali"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></button>
+        </figcaption>
+      </figure>
+      <figure class="dest-card dest-2 glass" data-reveal style="--d:.1s">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80" alt="Portiques vermillon du sanctuaire Fushimi Inari à Kyoto" width="800" height="600" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="dest-name">Kyoto</span>
+          <span class="dest-meta">Japon</span>
+          <button class="card-arrow js-reserve" data-dest="Kyoto" aria-label="Réserver Kyoto"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></button>
+        </figcaption>
+      </figure>
+      <figure class="dest-card dest-3 glass" data-reveal style="--d:.2s">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&fit=crop&w=800&q=80" alt="Maisons blanches et coupoles bleues de Santorin au couchant" width="800" height="600" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="dest-name">Santorini</span>
+          <span class="dest-meta">Grèce</span>
+          <button class="card-arrow js-reserve" data-dest="Santorini" aria-label="Réserver Santorini"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></button>
+        </figcaption>
+      </figure>
+      <figure class="dest-card dest-4 glass" data-reveal style="--d:.1s">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=700&q=80" alt="Les tours de granit de la Patagonie au crépuscule" width="700" height="560" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="dest-name">Patagonie</span>
+          <span class="dest-meta">Chili</span>
+          <button class="card-arrow js-reserve" data-dest="Patagonie" aria-label="Réserver Patagonie"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></button>
+        </figcaption>
+      </figure>
+      <figure class="dest-card dest-5 glass" data-reveal style="--d:.2s">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1489493585363-d69421e0edd3?auto=format&fit=crop&w=800&q=80" alt="Tentes berbères dans les dunes du désert au lever du soleil" width="800" height="560" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="dest-name">Sahara</span>
+          <span class="dest-meta">Maroc</span>
+          <button class="card-arrow js-reserve" data-dest="Sahara" aria-label="Réserver Sahara"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section container" id="histoire">
+    <div class="story-grid">
+      <div class="story-copy" data-reveal="left">
+        <span class="eyebrow">Notre histoire</span>
+        <p>Azalea est née d'une conviction simple : un voyage réussi se joue avant le départ, dans les détails que personne ne remarque, et que tout le monde ressent.</p>
+        <p>Depuis douze ans, nos agences sur place rencontrent les pêcheurs, les bergers, les cuisinières et les passeurs de col. Ce sont eux qui dessinent vos étapes, bien mieux que nous le pourrions depuis un bureau.</p>
+        <p>Nous n'achetons pas de circuits. Nous en inventons, un à un, pour les personnes qui partent. Votre voyage n'existe qu'une seule fois, et c'est exactement ce que nous voulons.</p>
+      </div>
+      <div class="counters" data-reveal="right" style="--d:.15s">
+        <div class="counter glass">
+          <i class="ph ph-users-three" aria-hidden="true"></i>
+          <div>
+            <strong data-count="15000">0</strong>
+            <span>voyageurs emmenés</span>
+          </div>
+        </div>
+        <div class="counter glass">
+          <i class="ph ph-map-trifold" aria-hidden="true"></i>
+          <div>
+            <strong data-count="120">0</strong>
+            <span>itinéraires uniques</span>
+          </div>
+        </div>
+        <div class="counter glass">
+          <i class="ph ph-globe-hemisphere-east" aria-hidden="true"></i>
+          <div>
+            <strong data-count="12">0</strong>
+            <span>pays au programme</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="forfaits">
+    <div class="section-head" data-reveal="down">
+      <h2>Des forfaits, pas des <em>usines</em></h2>
+      <p>Chaque séjour tient dans une carte à jouer : cinq étapes, un rythme, et la place de dévier à l'envie.</p>
+    </div>
+    <div class="trips-wrap">
+      <div class="trip-arrows" data-reveal>
+        <button class="trip-arrow" id="tripsPrev" aria-label="Forfaits précédents"><i class="ph ph-arrow-left" aria-hidden="true"></i></button>
+        <button class="trip-arrow" id="tripsNext" aria-label="Forfaits suivants"><i class="ph ph-arrow-right" aria-hidden="true"></i></button>
+      </div>
+      <div class="trips" id="trips" data-reveal>
+        <article class="trip glass">
+          <div class="trip-img">
+            <span class="trip-days">10 jours</span>
+            <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=700&q=80" alt="Sanctuaire de Kyoto sous la pluie fine" width="700" height="438" loading="lazy">
+            <div class="trip-shine" aria-hidden="true"></div>
+          </div>
+          <div class="trip-body">
+            <div class="trip-meta"><span><i class="ph ph-map-pin" aria-hidden="true"></i>Japon</span><span><i class="ph ph-mountain" aria-hidden="true"></i>Culture</span></div>
+            <h3>Échappée japonaise</h3>
+            <p>Tokyo, Kyoto, les auberges de ryokan et un jour de train lent le long de la côte. Le Japon sans la course.</p>
+            <div class="trip-foot">
+              <span class="trip-price">2 480 € <small>par personne</small></span>
+              <a class="trip-link js-reserve" href="#contact" data-dest="Échappée japonaise">Réserver <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </article>
+        <article class="trip glass">
+          <div class="trip-img">
+            <span class="trip-days">12 jours</span>
+            <img src="https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=700&q=80" alt="Vallée de Patagonie entre tourbières et pics rocheux" width="700" height="438" loading="lazy">
+            <div class="trip-shine" aria-hidden="true"></div>
+          </div>
+          <div class="trip-body">
+            <div class="trip-meta"><span><i class="ph ph-map-pin" aria-hidden="true"></i>Chili</span><span><i class="ph ph-mountain" aria-hidden="true"></i>Randonnée</span></div>
+            <h3>Patagonie sauvage</h3>
+            <p>Des estancias perdues, des marches de 20 kilomètres, des vents qui racontent. Pour les marcheurs patients.</p>
+            <div class="trip-foot">
+              <span class="trip-price">3 150 € <small>par personne</small></span>
+              <a class="trip-link js-reserve" href="#contact" data-dest="Patagonie sauvage">Réserver <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </article>
+        <article class="trip glass">
+          <div class="trip-img">
+            <span class="trip-days">7 jours</span>
+            <img src="https://images.unsplash.com/photo-1489493585363-d69421e0edd3?auto=format&fit=crop&w=700&q=80" alt="Campement dans le désert marocain sous les étoiles" width="700" height="438" loading="lazy">
+            <div class="trip-shine" aria-hidden="true"></div>
+          </div>
+          <div class="trip-body">
+            <div class="trip-meta"><span><i class="ph ph-map-pin" aria-hidden="true"></i>Maroc</span><span><i class="ph ph-star" aria-hidden="true"></i>Désert</span></div>
+            <h3>Désert en silence</h3>
+            <p>De Marrakech aux dunes de Merzouga, à dos de dromadaire et sous les étoiles, avec une nuit chez l'habitant.</p>
+            <div class="trip-foot">
+              <span class="trip-price">1 690 € <small>par personne</small></span>
+              <a class="trip-link js-reserve" href="#contact" data-dest="Désert en silence">Réserver <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </article>
+        <article class="trip glass">
+          <div class="trip-img">
+            <span class="trip-days">8 jours</span>
+            <img src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&fit=crop&w=700&q=80" alt="Ruelle de Santorin bordée de bougainvilliers" width="700" height="438" loading="lazy">
+            <div class="trip-shine" aria-hidden="true"></div>
+          </div>
+          <div class="trip-body">
+            <div class="trip-meta"><span><i class="ph ph-map-pin" aria-hidden="true"></i>Grèce</span><span><i class="ph ph-waves" aria-hidden="true"></i>Îles</span></div>
+            <h3>Îles grecques</h3>
+            <p>Santorini, Amorgos, un ferry local et des tavernes où le patron vous sert comme un cousin de passage.</p>
+            <div class="trip-foot">
+              <span class="trip-price">2 240 € <small>par personne</small></span>
+              <a class="trip-link js-reserve" href="#contact" data-dest="Îles grecques">Réserver <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </article>
+        <article class="trip glass">
+          <div class="trip-img">
+            <span class="trip-days">9 jours</span>
+            <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=700&q=80" alt="Vallée sacrée des Andes avec les sommets enneigés en fond" width="700" height="438" loading="lazy">
+            <div class="trip-shine" aria-hidden="true"></div>
+          </div>
+          <div class="trip-body">
+            <div class="trip-meta"><span><i class="ph ph-map-pin" aria-hidden="true"></i>Pérou</span><span><i class="ph ph-mountain" aria-hidden="true"></i>Andes</span></div>
+            <h3>Andes à pied</h3>
+            <p>La vallée sacrée, les terrasses incas, des marchés colorés et l'altiplano à hauteur de marche.</p>
+            <div class="trip-foot">
+              <span class="trip-price">2 790 € <small>par personne</small></span>
+              <a class="trip-link js-reserve" href="#contact" data-dest="Andes à pied">Réserver <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="experiences">
+    <div class="section-head" data-reveal="down">
+      <h2>Ce que vous vivrez <em>sur place</em></h2>
+      <p>Nos itinéraires préfèrent les rencontres aux sites. Voici ce qui revient le plus dans les carnets de voyage.</p>
+    </div>
+    <div class="bento">
+      <div class="bento-cell bento-img glass" data-reveal>
+        <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80" alt="Feu de camp entre voyageurs au bord d'un lac, la nuit tombée" width="900" height="600" loading="lazy">
+        <div class="bento-content">
+          <h3>Des soirées de camp</h3>
+          <p>Le feu, les étoiles, les récits qui se mélangent. Nos nuits en bivouac sont choisies, jamais subies.</p>
+        </div>
+      </div>
+      <div class="bento-cell bento-amber" data-reveal style="--d:.1s">
+        <i class="ph ph-gauge" aria-hidden="true"></i>
+        <h3>Votre rythme, pas le nôtre</h3>
+        <p>Une matinée de plus au marché ? On déplace tout. C'est la règle, pas une exception.</p>
+      </div>
+      <div class="bento-cell glass" data-reveal style="--d:.2s">
+        <i class="ph ph-compass" aria-hidden="true"></i>
+        <h3>Des guides locaux</h3>
+        <p>Jamais de guide générique. Nos accompagnateurs vivent là où ils vous emmènent, toute l'année.</p>
+      </div>
+      <div class="bento-cell glass" data-reveal style="--d:.1s">
+        <i class="ph ph-bowl-food" aria-hidden="true"></i>
+        <h3>La table d'abord</h3>
+        <p>Le voyage se raconte à table. Repas chez l'habitant, marchés à l'aube, vins de petits domaines.</p>
+      </div>
+      <div class="bento-cell bento-img glass" data-reveal style="--d:.2s">
+        <img src="https://images.unsplash.com/photo-1544986581-efac024faf62?auto=format&fit=crop&w=900&q=80" alt="Piscine d'une maison d'hôtes au milieu de la végétation" width="900" height="600" loading="lazy">
+        <div class="bento-content">
+          <h3>Des adresses secrètes</h3>
+          <p>Une guesthouse au bout d'un chemin, une plage sans nom. Nos carnets sont notre meilleure carte.</p>
+        </div>
+      </div>
+      <div class="bento-cell glass" data-reveal style="--d:.3s">
+        <i class="ph ph-leaf" aria-hidden="true"></i>
+        <h3>Un voyage mesuré</h3>
+        <p>Trains de nuit plutôt que vols intérieurs, hébergements engagés, groupes de huit personnes maximum.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="temoignages">
+    <div class="section-head" data-reveal="down">
+      <span class="eyebrow">Témoignages</span>
+      <h2>Ceux qui sont <em>partis</em></h2>
+    </div>
+    <div class="testi-grid">
+      <figure class="testi glass" data-reveal>
+        <blockquote>Nous avions oublié ce que voyager voulait dire. Azalea nous l'a rappelé, étape après étape.</blockquote>
+        <footer>
+          <span class="avatar" aria-hidden="true">C</span>
+          <div>
+            <span class="who">Claire R.</span>
+            <span class="trip">Bali, mars 2025</span>
+          </div>
+        </footer>
+      </figure>
+      <figure class="testi glass" data-reveal style="--d:.1s">
+        <blockquote>Chaque détail était pensé, du premier café au dernier soir. Nous n'avons rien eu à organiser, tout à savourer.</blockquote>
+        <footer>
+          <span class="avatar" aria-hidden="true">A</span>
+          <div>
+            <span class="who">Antoine M.</span>
+            <span class="trip">Patagonie, janvier 2025</span>
+          </div>
+        </footer>
+      </figure>
+      <figure class="testi glass" data-reveal style="--d:.1s">
+        <blockquote>On a marché, on a ri, on a eu faim, et chaque instant valait le voyage à lui seul.</blockquote>
+        <footer>
+          <span class="avatar" aria-hidden="true">I</span>
+          <div>
+            <span class="who">Inès B.</span>
+            <span class="trip">Kyoto, avril 2025</span>
+          </div>
+        </footer>
+      </figure>
+      <figure class="testi glass" data-reveal style="--d:.2s">
+        <blockquote>Ils ont trouvé des lieux que nous n'aurions jamais osé imaginer, et des gens que nous n'oublierons pas.</blockquote>
+        <footer>
+          <span class="avatar" aria-hidden="true">L</span>
+          <div>
+            <span class="who">Léa T.</span>
+            <span class="trip">Santorini, juin 2025</span>
+          </div>
+        </footer>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section container" id="contact">
+    <div class="cta glass liquid" data-reveal="scale">
+      <span class="eyebrow" style="justify-content:center">Réservez votre voyage</span>
+      <h2>Dites-nous où vous <em>rêvez</em> d'aller</h2>
+      <p>Remplissez ce court formulaire et nous revenons vers vous sous 24 heures avec une première proposition sur mesure.</p>
+      <form class="cta-form" id="contactForm" action="#" method="post" novalidate>
+        <div class="field">
+          <label for="cf-name">Votre nom</label>
+          <input type="text" id="cf-name" name="name" placeholder="Prénom et nom" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="cf-email">Votre email</label>
+          <input type="email" id="cf-email" name="email" placeholder="Votre email" autocomplete="email">
+        </div>
+        <div class="field" id="field-dest">
+          <label for="cf-dest">Destination</label>
+          <select id="cf-dest" name="destination">
+            <option value="">Choisir une destination</option>
+            <option value="Bali">Bali, Indonésie</option>
+            <option value="Kyoto">Kyoto, Japon</option>
+            <option value="Santorini">Santorini, Grèce</option>
+            <option value="Patagonie">Patagonie, Chili</option>
+            <option value="Sahara">Sahara, Maroc</option>
+            <option value="Échappée japonaise">Échappée japonaise, 10 jours</option>
+            <option value="Patagonie sauvage">Patagonie sauvage, 12 jours</option>
+            <option value="Désert en silence">Désert en silence, 7 jours</option>
+            <option value="Îles grecques">Îles grecques, 8 jours</option>
+            <option value="Andes à pied">Andes à pied, 9 jours</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cf-travelers">Voyageurs</label>
+          <select id="cf-travelers" name="travelers">
+            <option>2 voyageurs</option>
+            <option>1 voyageur</option>
+            <option>3 voyageurs</option>
+            <option>4 voyageurs</option>
+            <option>5 voyageurs et plus</option>
+          </select>
+        </div>
+        <div class="field field-full">
+          <label for="cf-msg">Votre message</label>
+          <textarea id="cf-msg" name="message" rows="3" placeholder="Dates envisagées, envies, contraintes..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn" id="btnEmail"><i class="ph ph-envelope-simple" aria-hidden="true"></i> Envoyer par email</button>
+          <button type="button" class="btn btn-wa js-whatsapp" id="btnWa"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i> Envoyer par WhatsApp</button>
+        </div>
+      </form>
+      <p class="cta-note">Sans engagement, sans spam. Désinscription en un clic.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top"><i class="ph ph-compass" aria-hidden="true"></i><em>Azalea</em></a>
+        <p>Une agence de voyage sur mesure, attentive aux lieux et aux gens qui les font vivre.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Explorer</h3>
+        <ul>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#forfaits">Forfaits</a></li>
+          <li><a href="#experiences">Expériences</a></li>
+          <li><a href="#histoire">Notre histoire</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Suivre</h3>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="ph ph-pinterest-logo" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Azalea. Tous droits réservés.</span>
+      <span>Fait avec soin à Paris</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Revenir en haut"><i class="ph ph-arrow-up" aria-hidden="true"></i></button>
+
+<script>
+(function(){
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- preloader ---------- */
+  var preloader = document.getElementById('preloader');
+  var preCount = document.getElementById('preCount');
+  var preBar = document.getElementById('preBar');
+  var duration = 1600;
+  var start = null;
+  var tick = function(ts){
+    if (!start) start = ts;
+    var p = Math.min((ts - start) / duration, 1);
+    var eased = 1 - Math.pow(1 - p, 3);
+    var val = Math.round(eased * 100);
+    preCount.textContent = val;
+    preBar.style.width = val + '%';
+    if (p < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      setTimeout(function(){ document.body.classList.add('is-loaded'); }, 200);
+      setTimeout(function(){ preloader.remove(); }, 1600);
+    }
+  };
+  if (reduceMotion) {
+    preCount.textContent = '100';
+    preBar.style.width = '100%';
+    setTimeout(function(){ document.body.classList.add('is-loaded'); }, 100);
+    setTimeout(function(){ preloader.remove(); }, 800);
+  } else {
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- nav ---------- */
+  var nav = document.getElementById('nav');
+  var header = document.getElementById('header');
+  var toggle = document.querySelector('.nav-toggle');
+  var links = document.getElementById('navLinks');
+  var toTop = document.getElementById('toTop');
+
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  });
+  links.addEventListener('click', function(e){
+    if (e.target.tagName === 'A') {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  var navSentinel = document.createElement('div');
+  navSentinel.style.cssText = 'position:absolute;top:120px;height:1px;width:1px;opacity:0;pointer-events:none';
+  document.body.appendChild(navSentinel);
+  new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      header.classList.toggle('is-solid', !entry.isIntersecting);
+    });
+  }, {threshold: 0}).observe(navSentinel);
+
+  var tripSentinel = document.createElement('div');
+  tripSentinel.style.cssText = 'position:absolute;top:70vh;height:1px;width:1px;opacity:0;pointer-events:none';
+  document.body.appendChild(tripSentinel);
+  new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      toTop.classList.toggle('is-visible', !entry.isIntersecting);
+    });
+  }, {threshold: 0}).observe(tripSentinel);
+
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top: 0, behavior: reduceMotion ? 'auto' : 'smooth'});
+  });
+
+  /* ---------- trips scroll ---------- */
+  var trips = document.getElementById('trips');
+  var next = document.getElementById('tripsNext');
+  var prev = document.getElementById('tripsPrev');
+  var step = function(dir){
+    var card = trips.querySelector('.trip');
+    var w = card ? card.getBoundingClientRect().width + 22 : 370;
+    trips.scrollBy({left: dir * w, behavior: reduceMotion ? 'auto' : 'smooth'});
+  };
+  next.addEventListener('click', function(){ step(1); });
+  prev.addEventListener('click', function(){ step(-1); });
+
+  /* ---------- reveals (entrance + exit) ---------- */
+  var revealEls = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var el = entry.target;
+        if (entry.isIntersecting) {
+          el.classList.add('is-visible');
+          el.classList.remove('is-exiting');
+        } else {
+          if (el.classList.contains('is-visible') && entry.boundingClientRect.bottom < 0) {
+            el.classList.add('is-exiting');
+            el.classList.remove('is-visible');
+          }
+        }
+      });
+    }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  /* ---------- title line animation ---------- */
+  var titles = document.querySelectorAll('.section-head h2,.section-head-row h2');
+  titles.forEach(function(h){
+    var ems = [];
+    var clean = h.innerHTML.replace(/<em>(.*?)<\/em>/g, function(m, c){
+      ems.push(c);
+      return '\u0001' + (ems.length - 1) + '\u0001';
+    });
+    var words = clean.split(/\s+/).filter(function(w){ return w.length > 0; });
+    var mid = Math.ceil(words.length / 2);
+    var build = function(arr){
+      return arr.map(function(w){
+        return w.replace(/\u0001(\d+)\u0001/g, function(m, n){ return '<em>' + ems[+n] + '</em>'; });
+      }).join(' ');
+    };
+    h.innerHTML =
+      '<span class="title-anim">' +
+        '<span class="line" style="--i:0">' + build(words.slice(0, mid)) + '</span>' +
+        '<span class="line" style="--i:1">' + build(words.slice(mid)) + '</span>' +
+      '</span>';
+  });
+
+  /* ---------- glow cards ---------- */
+  var glowEls = document.querySelectorAll('.dest-card,.trip,.testi');
+  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches && !reduceMotion) {
+    glowEls.forEach(function(card){
+      card.classList.add('glow-card');
+      card.addEventListener('mousemove', function(e){
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+        card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+      });
+    });
+  }
+
+  /* ---------- reserve & fly to contact ---------- */
+  var reserveEls = document.querySelectorAll('.js-reserve');
+  var contactSection = document.getElementById('contact');
+  var destSelect = document.getElementById('cf-dest');
+  var destField = document.getElementById('field-dest');
+  var flyPlane = null;
+
+  function spawnPlane(origin){
+    if (flyPlane) flyPlane.remove();
+    flyPlane = document.createElement('div');
+    flyPlane.className = 'fly-plane';
+    flyPlane.setAttribute('aria-hidden', 'true');
+    flyPlane.innerHTML = '<i class="ph ph-paper-plane-tilt"></i>';
+    document.body.appendChild(flyPlane);
+    var o = origin.getBoundingClientRect();
+    var startX = o.left + o.width / 2;
+    var startY = o.top + o.height / 2;
+    flyPlane.style.left = (startX - 23) + 'px';
+    flyPlane.style.top = (startY - 23) + 'px';
+    flyPlane.style.position = 'fixed';
+    var target = contactSection.getBoundingClientRect();
+    var tx = target.left + target.width / 2 - startX;
+    var ty = (target.top + 60) - startY;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        flyPlane.style.transform = 'translate(' + tx + 'px,' + ty + 'px)';
+        flyPlane.classList.add('is-flying');
+      });
+    });
+  }
+
+  reserveEls.forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      if (contactSection && destSelect) {
+        var dest = el.getAttribute('data-dest');
+        if (dest) {
+          destSelect.value = dest;
+          destField.classList.remove('is-highlight');
+          void destField.offsetWidth;
+          destField.classList.add('is-highlight');
+          setTimeout(function(){ destField.classList.remove('is-highlight'); }, 1400);
+        }
+      }
+      if (!reduceMotion) spawnPlane(el);
+      var top = contactSection.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({top: Math.max(top, 0), behavior: reduceMotion ? 'auto' : 'smooth'});
+    });
+  });
+
+  /* ---------- form ---------- */
+  var form = document.getElementById('contactForm');
+  function collectForm(){
+    var name = document.getElementById('cf-name').value.trim();
+    var email = document.getElementById('cf-email').value.trim();
+    var dest = destSelect.value;
+    var travelers = document.getElementById('cf-travelers').value;
+    var msg = document.getElementById('cf-msg').value.trim();
+    var ok = true;
+    [['cf-name', name], ['cf-email', email]].forEach(function(pair){
+      var field = document.getElementById(pair[0]);
+      var valid = pair[1].length > 0 && (pair[0] !== 'cf-email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pair[1]));
+      field.style.borderColor = valid ? '' : 'rgba(224,80,80,.7)';
+      if (!valid) ok = false;
+    });
+    if (ok) {
+      return 'Nom : ' + name + '\nEmail : ' + email + '\nDestination : ' + (dest || 'à définir') + '\nVoyageurs : ' + travelers + '\nMessage : ' + (msg || 'aucun');
+    }
+    return null;
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var body = collectForm();
+    if (!body) return;
+    var dest = destSelect.value || 'à définir';
+    var subject = 'Demande de voyage Azalea ' + dest;
+    var mailto = 'mailto:voyages@azalea.travel?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    window.location.href = mailto;
+    var btn = document.getElementById('btnEmail');
+    btn.disabled = true;
+    setTimeout(function(){ btn.disabled = false; }, 3000);
+  });
+  document.getElementById('btnWa').addEventListener('click', function(){
+    var body = collectForm();
+    if (!body) return;
+    var url = 'https://wa.me/33612345678?text=' + encodeURIComponent('Bonjour Azalea, ' + body);
+    window.open(url, '_blank', 'noopener');
+  });
+
+  /* ---------- counters ---------- */
+  var counters = document.querySelectorAll('[data-count]');
+  if ('IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        cio.unobserve(el);
+        var target = parseInt(el.getAttribute('data-count'), 10);
+        var cDuration = 1500;
+        var cStart = null;
+        var cTick = function(ts){
+          if (!cStart) cStart = ts;
+          var p = Math.min((ts - cStart) / cDuration, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased).toLocaleString('fr-FR');
+          if (p < 1) requestAnimationFrame(cTick);
+        };
+        requestAnimationFrame(cTick);
+      });
+    }, {threshold: 0.4});
+    counters.forEach(function(el){ cio.observe(el); });
+  } else {
+    counters.forEach(function(el){
+      el.textContent = parseInt(el.getAttribute('data-count'), 10).toLocaleString('fr-FR');
+    });
+  }
+
+  })();
+</script>
+</body>
+</html>
